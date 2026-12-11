@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workdesk</title>
+<meta name="description" content="Screen room, annotation notepad and timesheet in one workspace.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body data-nav="home">
+<script src="js/shell.js"></script>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-in">
+      <p class="eyebrow">Your workspace</p>
+      <h1>Everything for your shift, in one place.</h1>
+      <p class="lead">Share your screen and talk in a private room, write annotation notes with your SOP at hand, and keep track of your cases and earnings.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="screen.html"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg>Open the screen room</a>
+        <a class="btn" href="notes.html">Open the notepad</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container tools" aria-label="Tools">
+    <a class="tool t-screen" href="screen.html">
+      <span class="tool-ic"><svg class="ic lg" aria-hidden="true"><use href="#i-screen"/></svg></span>
+      <h2>Screen room</h2>
+      <p>Share your screen at full resolution with voice and chat. Send the invite link and anyone can join the same room.</p>
+      <ul>
+        <li>Screen, voice and chat in one view</li>
+        <li>Floating chat window and fullscreen</li>
+        <li>One link per room</li>
+      </ul>
+      <span class="tool-go">Open room <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+
+    <a class="tool t-notes" href="notes.html">
+      <span class="tool-ic"><svg class="ic lg" aria-hidden="true"><use href="#i-notes"/></svg></span>
+      <h2>Notepad</h2>
+      <p>Write annotation notes by category, with suggestions, descriptive words, highlights and your SOP reminders. Notes sync live through a shared room code.</p>
+      <ul>
+        <li>30-word minimum with live counter</li>
+        <li>Reference outfits and colour highlights</li>
+        <li>Search, filter and copy in one tap</li>
+      </ul>
+      <span class="tool-go">Open notepad <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+
+    <a class="tool t-time" href="timesheet.html">
+      <span class="tool-ic"><svg class="ic lg" aria-hidden="true"><use href="#i-clock"/></svg></span>
+      <h2>Timesheet</h2>
+      <p>Log cases, clock-in and break times. Earnings are shown in USD and PHP at the live exchange rate, with a running balance.</p>
+      <ul>
+        <li>Daily record you can edit</li>
+        <li>Bonus tracker for every 600 cases</li>
+        <li>Admin overview of all workers</li>
+      </ul>
+      <span class="tool-go">Open timesheet <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+  </section>
+
+  <section class="container quick" aria-label="Shortcuts">
+    <a class="quick-item" href="admin.html"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Admin dashboard</b><small>Totals and daily records for all workers</small></span></a>
+    <button class="quick-item" id="copyInvite" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span><b>Copy screen room link</b><small id="inviteHint">Invite someone to the default room</small></span></button>
+  </section>
+</main>
+
+<footer class="site-foot">Workdesk &middot; Screen room, Notepad and Timesheet</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById("copyInvite"), hint = document.getElementById("inviteHint");
+  var url = new URL("screen.html", location.href).href;
+  btn.addEventListener("click", function () {
+    var done = function () { hint.textContent = "Link copied"; setTimeout(function () { hint.textContent = "Invite someone to the default room"; }, 2200); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { prompt("Copy this link", url); });
+    else prompt("Copy this link", url);
+  });
+})();
+</script>
+</body>
+</html>
