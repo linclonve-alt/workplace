@@ -1,6 +1,6 @@
 // Timesheet page. Reads and writes workers/{uid} exactly as the original did:
 //   { name, days: { 'YYYY-MM-DD': { cases, in, out, breaks } } }
-let data={days:{}}, ref;
+let data={days:{}}, ref, bonuses=[];
 const say=(text,kind)=>{const m=$('msg'); m.textContent=text; m.className='msg'+(kind?' '+kind:'')};
 
 function addBreak(a='',b=''){
@@ -50,7 +50,12 @@ function render(){
   $('tEarn').textContent=`${money(earn,'$')} (${money(earn*rate,'₱')})`;
   $('tTraining').textContent=money(TRAINING.php,'₱');
   $('trainLabel').textContent=`Training pay (${new Date(TRAINING.date+'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})})`;
-  $('balance').textContent=money(earn*rate+TRAINING.php,'₱');
+  const bonus=bonuses.reduce((t,b)=>t+b.amount,0);
+  $('tBonus').textContent=money(bonus,'₱');
+  $('balance').textContent=money(earn*rate+TRAINING.php+bonus,'₱');
+  $('bonusRows').textContent='';
+  if(!bonuses.length) add($('bonusRows'),['No bonuses yet.']).className='training';
+  for(const b of [...bonuses].sort((x,y)=>y.date.localeCompare(x.date))) add($('bonusRows'),[nice(b.date),b.note||'—',money(b.amount,'₱')]);
 }
 function load(){
   const d=data.days[$('date').value]||{};
@@ -93,6 +98,9 @@ auth.onAuthStateChanged(user=>{
     if(first){first=false; $('name').value=data.name||''; load()}
     render();
   },e=>$('loginMsg').textContent=e.message);
+  db.collection('bonuses').where('uid','==',user.uid).onSnapshot(q=>{
+    bonuses=q.docs.map(x=>x.data()); render();
+  },e=>console.warn('Bonuses unavailable:',e.message));
 });
 getRate(()=>{preview();render()});
 setInterval(()=>getRate(()=>{preview();render()}),600000);

@@ -89,3 +89,4 @@ table td.act{text-align:right}
 .table-card td.act button+button{margin-left:6px}
 .table-card td button.danger{color:var(--bad)}
 table.n4 td:nth-child(4),table.n4 th:nth-child(4){text-align:right}
+table.n4 td:nth-child(3):last-child,table.n4 th:nth-child(3):last-child{text-align:right}
