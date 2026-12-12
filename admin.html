@@ -40,17 +40,20 @@
       <button class="btn sm" id="logout" type="button"><svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg>Log out</button>
     </div>
 
-    <div class="stats four">
+    <div class="stats">
       <div class="stat"><span>Workers</span><b id="sWorkers">0</b></div>
       <div class="stat"><span>Total cases</span><b id="sCases">0</b></div>
       <div class="stat"><span>Total hours</span><b id="sHours">0h 0m</b></div>
+      <div class="stat"><span>Total bonuses</span><b id="sBonus"></b></div>
       <div class="stat key"><span>Total payout</span><b class="big" id="sTotal"></b></div>
     </div>
+
+    <div id="adminMsg" class="msg err" role="alert"></div>
 
     <h2 class="sec">Workers</h2>
     <div class="card table-card scroll">
       <table class="n2">
-        <thead><tr><th>Worker</th><th>Days</th><th>Cases</th><th>Hours</th><th>USD</th><th>Training pay</th><th>Total PHP</th></tr></thead>
+        <thead><tr><th>Worker</th><th>Days</th><th>Cases</th><th>Hours</th><th>USD</th><th>Training pay</th><th>Bonus</th><th>Total PHP</th><th></th></tr></thead>
         <tbody id="sum"></tbody>
       </table>
     </div>
@@ -58,8 +61,24 @@
     <h2 class="sec">Daily records</h2>
     <div class="card table-card scroll">
       <table class="n6">
-        <thead><tr><th>Date</th><th>Worker</th><th>In</th><th>Breaks</th><th>Out</th><th>Hours</th><th>Cases</th><th>USD</th><th>PHP</th></tr></thead>
+        <thead><tr><th>Date</th><th>Worker</th><th>In</th><th>Breaks</th><th>Out</th><th>Hours</th><th>Cases</th><th>USD</th><th>PHP</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <h2 class="sec">Bonus earnings</h2>
+    <div class="card bonus-form">
+      <label class="field">Worker <select class="input" id="bWorker"></select></label>
+      <label class="field">Amount (₱) <input class="input" id="bAmount" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      <label class="field">Date <input class="input" id="bDate" type="date"></label>
+      <label class="field grow">Note (optional) <input class="input" id="bNote" type="text" maxlength="120" placeholder="e.g. Top performer"></label>
+      <button class="btn primary" id="bAdd" type="button">Add bonus</button>
+      <div id="bMsg" class="msg"></div>
+    </div>
+    <div class="card table-card scroll" style="margin-top:14px">
+      <table class="n4">
+        <thead><tr><th>Date</th><th>Worker</th><th>Note</th><th>Bonus</th><th></th></tr></thead>
+        <tbody id="bonusRows"></tbody>
       </table>
     </div>
   </div>

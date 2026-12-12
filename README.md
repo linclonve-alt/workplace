@@ -45,3 +45,23 @@ If the site moves to a new domain, add that domain under Firebase console, Authe
 - Site name and navigation: `js/shell.js`. Colours and spacing: `:root` in `css/site.css`.
 - Notepad categories, suggestions, words, SOP and reference images: `js/notes/data.js`.
 - Dark mode follows the system setting until the toggle in the top bar is used; the choice is remembered.
+
+## Admin bonuses and deleting data
+
+The admin dashboard can add bonus earnings (stored in a new `bonuses/{id}` collection: `uid, name, amount (PHP), note, date`)
+and delete a single daily record, a worker's earnings, a whole worker (record plus bonuses) or a bonus.
+Bonuses are included in each worker's Total PHP and in the total payout.
+
+Add this to your Firestore rules (replace the email with your admin email) so only the admin can touch bonuses,
+and make sure the admin may also write `workers/{uid}`:
+
+```
+match /bonuses/{id} {
+  allow read, write: if request.auth != null && request.auth.token.email == 'ADMIN@EXAMPLE.COM';
+}
+match /workers/{uid} {
+  allow read, write: if request.auth != null && (request.auth.uid == uid || request.auth.token.email == 'ADMIN@EXAMPLE.COM');
+}
+```
+
+Deleting a worker removes their Firestore data only; their login stays under Firebase console, Authentication.

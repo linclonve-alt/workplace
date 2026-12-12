@@ -79,3 +79,13 @@ table.n6 td:nth-child(n+6),table.n6 th:nth-child(n+6){text-align:right}
   .grid2{grid-template-columns:1fr}
   .page-head h1{font-size:1.55rem}
 }
+
+/* Admin: bonuses and delete actions */
+.bonus-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px}
+.bonus-form .field{flex:1 1 150px;min-width:0}
+.bonus-form .field.grow{flex:2 1 220px}
+.bonus-form .msg{flex:1 1 100%;min-height:1.2em}
+table td.act{text-align:right}
+.table-card td.act button+button{margin-left:6px}
+.table-card td button.danger{color:var(--bad)}
+table.n4 td:nth-child(4),table.n4 th:nth-child(4){text-align:right}
